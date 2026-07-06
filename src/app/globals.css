@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-red: #ff4d4d;
+  --color-blast: #d30101;
+  --color-blast-accent: #ff0000;
+  --color-blast-glow: #ff000033;
+  --color-background-deep: #050505;
+  --color-glass-bg: #09090bf2;
+  --color-glass-border: #27272a;
+  
+  --radius-tiny: 0.125rem;
+  --radius-frame: 2.5rem;
+  --radius-organic: 40%;
+  
+  --animate-scroll-left: scroll-left 40s linear infinite;
+  --animate-scroll-right: scroll-right 40s linear infinite;
+
+  @keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes scroll-right {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+}
+
+@layer base {
+  :root {
+    --background: #09090b;
+    --foreground: #fafafa;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  
+  /* Hide scrollbar */
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  * {
+    scrollbar-width: none;
+  }
+}
+
+@layer utilities {
+  .hero-display {
+    background: linear-gradient(135deg, #ffffff 0%, #ff4d4d 50%, #d30101 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-red-gradient {
+    background-image: linear-gradient(90deg, #ff4d4d, #d30101);
+    box-shadow: 0 0 20px rgba(211, 1, 1, 0.4);
+    transition: all 0.3s ease;
+  }
+  
+  .btn-red-gradient:hover {
+    box-shadow: 0 0 30px rgba(211, 1, 1, 0.6);
+    transform: translateY(-2px);
+  }
+
+  .card-dark {
+    backdrop-filter: blur(12px);
+    background: linear-gradient(to bottom right, #1a0505, #050000);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    transform: translateZ(0);
+  }
+
+  .card-dark:hover {
+    border-color: rgba(255, 77, 77, 0.3);
+    box-shadow: 0 0 40px rgba(255, 77, 77, 0.1);
+  }
+
+  .sketch-underline {
+    filter: drop-shadow(#ff4d4d 0px 0px 8px);
+  }
+
+  .glow-orb {
+    background: radial-gradient(circle, rgba(211, 1, 1, 0.15) 0%, transparent 60%);
+  }
+  
+  .badge-brand {
+    color: #ff4d4d;
+    background: rgba(255, 77, 77, 0.1);
+    border: 1px solid rgba(255, 77, 77, 0.3);
+  }
+}
